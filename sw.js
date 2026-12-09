@@ -1,10 +1,11 @@
-const CACHE_NAME = 'adas-master-hub-v1';
+const CACHE_NAME = 'adas-master-hub-v2';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './simulators.js',
+  './slide-viewer.js',
   './manifest.json',
   './icon.svg',
   './data/sections_1_2.js',

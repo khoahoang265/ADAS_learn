@@ -236,7 +236,7 @@
         <div class="badge-row">
           <span class="tag primary">${esc(sec.code)} · ${esc(sec.title)}</span>
           <span class="tag">Bài ${String(lec.lectureNum).padStart(2, '0')} / ${allLessons.length}</span>
-          ${lec.pdfRef && lec.pdfRef !== 'None' ? `<span class="tag">📄 Slide gốc: ${esc(lec.pdfRef)}</span>` : ''}
+          ${lec.pdfRef && lec.pdfRef !== 'None' ? `<button id="jumpToSlideBtn" type="button" class="pill-btn" style="padding:4px 10px;font-size:0.78rem">📑 Xem slide bên dưới ↓</button>` : ''}
           ${isDone ? `<span class="tag success">✓ Đã thuộc</span>` : ''}
         </div>
         <h1 class="lesson-title">${esc(lec.title)}</h1>
@@ -326,6 +326,8 @@
         </div>
       ` : ''}
 
+      ${lec.pdfRef && lec.pdfRef !== 'None' ? `<div id="slideViewerMount" class="card slide-card"></div>` : ''}
+
       ${lec.quickCheck ? `
         <div class="card" id="quickCheckCard">
           <h3>🎯 Kiểm tra nhanh sau bài học</h3>
@@ -354,6 +356,18 @@
     `;
 
     // Quick check handler
+    const jumpSlideBtn = document.getElementById('jumpToSlideBtn');
+    const slideMount = document.getElementById('slideViewerMount');
+    if (slideMount && typeof window.mountSlideViewer === 'function') {
+      const slideUrl = 'slides/L' + String(lec.lectureNum).padStart(2, '0') + '.pdf';
+      window.mountSlideViewer(slideMount, slideUrl, lec.pdfRef);
+    }
+    if (jumpSlideBtn && slideMount) {
+      jumpSlideBtn.addEventListener('click', () => {
+        slideMount.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
     const qcBtns = mainContent.querySelectorAll('[data-qc]');
     qcBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
