@@ -1,0 +1,19 @@
+{
+  "name": "ADAS Master Hub",
+  "short_name": "ADAS Hub",
+  "description": "Giáo trình tương tác Hệ thống Hỗ trợ Lái xe Nâng cao (ADAS) — Học trực quan, Flashcards SRS, Quiz & Mô phỏng 360°",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0f172a",
+  "background_color": "#0b1120",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

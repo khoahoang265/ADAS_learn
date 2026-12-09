@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>ADAS Master Hub — Giáo trình Tương tác ADAS</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+    <!-- Curriculum Sidebar (Desktop fixed + Mobile slide-over drawer) -->
+    <aside id="sidebar" class="sidebar" aria-label="Mục lục giáo trình">
+      <div class="sidebar-header">
+        <div class="brand">
+          <img src="icon.svg" alt="ADAS" class="brand-logo" width="32" height="32" />
+          <div>
+            <div class="brand-title">ADAS Master Hub</div>
+            <div class="brand-sub">53 bài · 8 phần · Song ngữ</div>
+          </div>
+        </div>
+        <button id="closeDrawerBtn" class="icon-btn mobile-only" aria-label="Đóng mục lục">✕</button>
+      </div>
+
+      <div class="sidebar-progress-card">
+        <div class="sp-row">
+          <span>Tiến độ hoàn thành</span>
+          <strong id="sidebarPct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="sidebarBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="sp-meta">
+          <span id="sidebarDoneCount">0/53 bài</span>
+          <span id="sidebarStreak">🔥 0 ngày</span>
+        </div>
+      </div>
+
+      <nav id="curriculumNav" class="curriculum-nav"></nav>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openDrawerBtn" class="icon-btn mobile-only" aria-label="Mở mục lục">☰</button>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input id="globalSearchInput" type="search" placeholder="Tìm bài học, thuật ngữ (ACC, Lidar, HIL)..." autocomplete="off" />
+            <button id="clearSearchBtn" class="search-clear hidden" aria-label="Xóa tìm kiếm">✕</button>
+          </div>
+        </div>
+
+        <nav class="desktop-tabs" aria-label="Chế độ học">
+          <button class="nav-tab active" data-view="learn">📘 Học bài</button>
+          <button class="nav-tab" data-view="labs">🛰️ Mô phỏng</button>
+          <button class="nav-tab" data-view="flashcards">🃏 Flashcards <span id="dueBadgeTop" class="pill-badge hidden">0</span></button>
+          <button class="nav-tab" data-view="quiz">📝 Quiz</button>
+          <button class="nav-tab" data-view="progress">📊 Tiến độ & Từ điển</button>
+        </nav>
+
+        <div class="topbar-right">
+          <button id="themeToggleBtn" class="icon-btn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">🌙</button>
+        </div>
+      </header>
+
+      <!-- Global Search Results Overlay -->
+      <div id="searchPanel" class="search-panel hidden"></div>
+
+      <!-- Dynamic View Container -->
+      <main id="mainContent" class="main-content" tabindex="-1"></main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Điều hướng di động">
+      <button class="mob-nav-btn active" data-view="learn">
+        <span class="mob-icon">📘</span>
+        <span class="mob-label">Học</span>
+      </button>
+      <button class="mob-nav-btn" data-view="labs">
+        <span class="mob-icon">🛰️</span>
+        <span class="mob-label">Mô phỏng</span>
+      </button>
+      <button class="mob-nav-btn" data-view="flashcards">
+        <span class="mob-icon">🃏</span>
+        <span class="mob-label">Thẻ</span>
+        <span id="dueBadgeMob" class="mob-badge hidden">0</span>
+      </button>
+      <button class="mob-nav-btn" data-view="quiz">
+        <span class="mob-icon">📝</span>
+        <span class="mob-label">Quiz</span>
+      </button>
+      <button class="mob-nav-btn" data-view="progress">
+        <span class="mob-icon">📊</span>
+        <span class="mob-label">Tiến độ</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Initialize Global Data Container (No fetch CORS issues on file://) -->
+  <script>
+    window.ADAS_DATA = {
+      sections: [],
+      flashcards: [],
+      quizzes: [],
+      glossary: []
+    };
+  </script>
+  <script src="data/sections_1_2.js"></script>
+  <script src="data/sections_3_4.js"></script>
+  <script src="data/section_5.js"></script>
+  <script src="data/section_6.js"></script>
+  <script src="data/sections_7_8.js"></script>
+  <script src="data/review_bank.js"></script>
+  <script src="simulators.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
